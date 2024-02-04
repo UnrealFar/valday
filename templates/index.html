@@ -4,9 +4,6 @@
         body {
             font-family: "Comic Sans MS", "Comic Sans", cursive;
         }
-        button {
-            font-family: "Comic Sans MS", "Comic Sans", cursive;
-        }
     </style>
     <title>Don't kill me btw</title>
 </head>
@@ -16,12 +13,16 @@
 Will you be my valentine?
 </h1>
 <a href="/accepted">
-    <button style='background-color:green; font-size:{{ 25 + rejects*5 }};'>Yes</button>
+    <button style='font-family: "Comic Sans MS", "Comic Sans", cursive;border-radius: 20%;background-color:green; font-size:{{ 25 + rejects*5 }};'>Yes</button>
 </a>
 <br><br>
 <a href="/rejected">
-    <button style='background-color:red;font-size:20;'>No</button>
+    <button style='font-family: "Comic Sans MS", "Comic Sans", cursive;border-radius: 30%;background-color:red;font-size:20;'>No</button>
 </a>
 <h3>{{ nomsg }}</h3>
 </center>
+<footer>
+    <p>Rejection counter: {{ rejects }}</p>
+    <p style="font-size:10;">- made by farhan</p>
+</footer>
 </body>

@@ -10,7 +10,7 @@ class d:
 
 nos = [
     ":((",
-    "cmmonn duuudee click yyyess"
+    "cmmonn duuudee click yyyess",
     "You sure?",
     "Really sureeeee?",
     "Cmonnn onnn plss?",
@@ -29,6 +29,7 @@ def index():
         nomsg = nos[d.rejects] if len(nos)>d.rejects else random.choice(nos)
     else:
         nomsg = ""
+    print("Rejects:", d.rejects)
     return flask.render_template("index.html", rejects = d.rejects, nomsg=nomsg)
 
 @app.route("/rejected")
