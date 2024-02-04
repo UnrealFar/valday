@@ -9,8 +9,8 @@ class d:
     accepted = False
 
 nos = [
-    "click yes for a cookie",
     ":((",
+    "cmmonn duuudee click yyyess"
     "You sure?",
     "Really sureeeee?",
     "Cmonnn onnn plss?",
