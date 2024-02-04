@@ -1,0 +1,49 @@
+import flask
+from flask import session
+import random
+
+app = flask.Flask("dont kill pls")
+app.secret_key = "adi"
+
+class d:
+    rejects = 0
+    accepted = False
+
+nos = [
+    "click yes for a cookie",
+    ":((",
+    "You sure?",
+    "Really sureeeee?",
+    "Cmonnn onnn plss?",
+    "ok fine :/",
+    "plssssssss?",
+    "one chance plssss",
+    ":(",
+    "give it a thought 🥲🥲",
+    "😭😭😭 plsss",
+    "😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭😭plsssssssssssssssssssssssssssssssssssssssss",
+]
+
+@app.route("/")
+def index():
+    nomsg = nos[d.rejects] if len(nos)>d.rejects else random.choice(nos)
+    return flask.render_template("index.html", rejects = d.rejects, nomsg=nomsg)
+
+@app.route("/rejected")
+def rejected():
+    d.rejects += 1
+    session["rejects"] = session.get("rejects",0) + 1
+    return flask.redirect("/")
+
+@app.route("/accepted")
+def accepted():
+    d.accepted = True
+    return flask.redirect("/lesgoo")
+
+@app.route("/lesgoo")
+def lesgoo():
+    print("You were rejected", d.rejects, "times")
+    print("yay")
+    return flask.render_template("accepted.html", rej = d.rejects)
+
+app.run("0.0.0.0",port=8080)
