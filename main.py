@@ -25,7 +25,10 @@ nos = [
 
 @app.route("/")
 def index():
-    nomsg = nos[d.rejects] if len(nos)>d.rejects else random.choice(nos)
+    if d.rejects:
+        nomsg = nos[d.rejects] if len(nos)>d.rejects else random.choice(nos)
+    else:
+        nomsg = ""
     return flask.render_template("index.html", rejects = d.rejects, nomsg=nomsg)
 
 @app.route("/rejected")
