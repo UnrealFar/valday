@@ -1,5 +1,4 @@
 import flask
-from flask import session
 import random
 
 app = flask.Flask("dont kill pls")
@@ -32,7 +31,6 @@ def index():
 @app.route("/rejected")
 def rejected():
     d.rejects += 1
-    session["rejects"] = session.get("rejects",0) + 1
     return flask.redirect("/")
 
 @app.route("/accepted")
@@ -45,5 +43,11 @@ def lesgoo():
     print("You were rejected", d.rejects, "times")
     print("yay")
     return flask.render_template("accepted.html", rej = d.rejects)
+
+@app.route("/reset")
+def reset():
+    d.rejects = 0
+    d.accepted = False
+    return flask.redirect("/")
 
 app.run("0.0.0.0",port=8080)
