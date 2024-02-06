@@ -47,7 +47,7 @@ def lesgoo():
     d.accepted = True
     print("You were rejected", d.rejects, "times")
     print("yay")
-    if len(d.rejects)==0:
+    if d.rejects==0:
         print("HOLY SHIT SHE DIDNT REJECT YOU LESGOO!!!")
     return flask.render_template("accepted.html", rej = d.rejects)
 
