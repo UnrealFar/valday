@@ -1,5 +1,6 @@
 import flask
 import random
+import json
 
 app = flask.Flask("dont kill pls")
 app.secret_key = "adi"
@@ -25,27 +26,29 @@ nos = [
 
 @app.route("/")
 def index():
-    if d.rejects:
-        nomsg = nos[d.rejects] if len(nos)>d.rejects else random.choice(nos)
-    else:
-        nomsg = ""
+    if d.accepted:
+        return "the website has self destructed just for safety"
     print("Rejects:", d.rejects)
-    return flask.render_template("index.html", rejects = d.rejects, nomsg=nomsg)
+    return flask.render_template("index.html", rejects =d.rejects, nos=json.dumps(nos))
 
 @app.route("/rejected")
 def rejected():
     d.rejects += 1
-    return flask.redirect("/")
+    return str(d.rejects)
 
 @app.route("/accepted")
 def accepted():
-    d.accepted = True
     return flask.redirect("/lesgoo")
 
 @app.route("/lesgoo")
 def lesgoo():
+    if d.accepted:
+        return "the website has self destructed just for safety"
+    d.accepted = True
     print("You were rejected", d.rejects, "times")
     print("yay")
+    if len(d.rejects)==0:
+        print("HOLY SHIT SHE DIDNT REJECT YOU LESGOO!!!")
     return flask.render_template("accepted.html", rej = d.rejects)
 
 @app.route("/reset")
