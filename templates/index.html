@@ -36,7 +36,7 @@
             }).then(data => {
                 var s = parseInt(data);
                 var button = document.querySelector('.yesbutton');
-                button.style.fontSize = (30 * s) + 'px';
+                button.style.fontSize = (30 + (7 * s)) + 'px';
                 rejects = s
 
                 var nomsgElement = document.querySelector('.nomsg');
@@ -63,7 +63,7 @@
 
 <div class="container">
     <div class="content">
-       <h1>
+       <h1 style="font-size:50;">
             Will you be my valentine?
         </h1>
 
@@ -74,7 +74,7 @@
                 font-family: "Font";
                 border-radius: 15%;
                 background-color:green;
-                font-size:{{ 30 + rejects*5 }};'
+                font-size:{{ 30 + rejects*7 }};'
             >
                 Yes
             </button>

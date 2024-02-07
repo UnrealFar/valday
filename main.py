@@ -1,6 +1,7 @@
 import flask
 import random
 import json
+from typing import Any
 
 app = flask.Flask("dont kill pls")
 app.secret_key = "adi"
@@ -8,6 +9,7 @@ app.secret_key = "adi"
 class d:
     rejects = 0
     accepted = False
+    fr: Any = None
 
 nos = [
     ":((",
@@ -51,10 +53,23 @@ def lesgoo():
         print("HOLY SHIT SHE DIDNT REJECT YOU LESGOO!!!")
     return flask.render_template("accepted.html", rej = d.rejects)
 
+@app.route("/fr")
+def fr():
+    d.fr = True
+    print("HOLY SHIT FR SHE MEANT IT!!!! LESGOOO!!")
+    return "YO WHAT NO WAY(i didnt make a page for this cuz i wasnt expecting this WTFFFF)"
+
+@app.route("/notfr")
+def notfr():
+    d.fr = False
+    print("WELL SHE DIDNT MEAN IT :( BUT YEAH COOL SITE IG")
+    return flask.redirect("/")
+
 @app.route("/reset")
 def reset():
     d.rejects = 0
     d.accepted = False
+    d.fr = None
     return flask.redirect("/")
 
 if __name__ == "__main__":
