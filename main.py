@@ -57,7 +57,11 @@ def lesgoo():
 def fr():
     d.fr = True
     print("HOLY SHIT FR SHE MEANT IT!!!! LESGOOO!!")
-    return "YO WHAT NO WAY(i didnt make a page for this cuz i wasnt expecting this WTFFFF)"
+    return """
+    YO WHAT NO WAY(i didnt make a page for this cuz i wasnt expecting this)
+    WELL THANKS FOR MAKING MY DAY(WHOLE LIFE ACTUALLY LESGOOOOO)
+    unless- u clicked that second yes by accident too- in that case dm and tell me that-
+    """
 
 @app.route("/notfr")
 def notfr():
