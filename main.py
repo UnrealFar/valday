@@ -1,10 +1,22 @@
 import flask
 import random
 import json
+from zoneinfo import ZoneInfo
+from datetime import datetime
 from typing import Any
 
 app = flask.Flask("dont kill pls")
 app.secret_key = "adi"
+
+
+x = print
+def print(*args, **kwargs):
+    x(*args, **kwargs)
+    with open("logfile","a") as lf:
+        d = datetime.utcnow()
+        d.astimezone(ZoneInfo('Asia/Kolkata'))
+        t = d.strftime("%m/%d/%Y, %H:%M:%S")
+        lf.write(f"{t}: {' '.join([str(i) for i in args])}\n")
 
 class d:
     rejects = 0
