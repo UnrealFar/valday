@@ -36,7 +36,7 @@
             }).then(data => {
                 var s = parseInt(data);
                 var button = document.querySelector('.yesbutton');
-                button.style.fontSize = (30 + (7 * s)) + 'px';
+                button.style.fontSize = (40 + (7 * s)) + 'px';
                 rejects = s
 
                 var nomsgElement = document.querySelector('.nomsg');
@@ -74,7 +74,7 @@
                 font-family: "Font";
                 border-radius: 15%;
                 background-color:green;
-                font-size:{{ 30 + rejects*7 }};'
+                font-size:{{ 40 + rejects*7 }};'
             >
                 Yes
             </button>
