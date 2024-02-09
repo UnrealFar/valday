@@ -6,7 +6,6 @@ from datetime import datetime
 from typing import Any
 
 app = flask.Flask("dont kill pls")
-app.secret_key = "adi"
 
 
 x = print
@@ -87,6 +86,24 @@ def reset():
     d.accepted = False
     d.fr = None
     return flask.redirect("/")
+
+@app.route("/her_answer")
+def her_answer():
+    """This route returns whether she said yes or no"""
+    if d.accepted is False:
+        return "she hasn't accepted yet"
+    f = None
+    if d.fr is None:
+        f = "she hasn't clicked on fr"
+    elif d.fr is True:
+        f = "SHE SAID YES"
+    elif d.fr is False:
+        f = "better luck next time dude she said no"
+    ans = f"""<h1>SHE SAID YES</h1>
+    Was the answer for real? <b>{f}</b>
+    How many times she say no? <b>{d.rejects}</b>
+    """
+    return ans
 
 if __name__ == "__main__":
     app.run("0.0.0.0", port=8080)
