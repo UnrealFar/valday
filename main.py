@@ -1,4 +1,4 @@
-exit() # stops it cuz she rejected me
+
 import flask
 import random
 import json
