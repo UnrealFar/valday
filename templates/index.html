@@ -1,93 +1,17 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        @font-face {
-            font-family: 'Font';
-            src: url('static/font.otf') format('opentype');
-            font-display: swap;
-        }
-
-        body {
-            font-family: "Font", cursive;
-        }
-
-        .container {
-            display: grid;
-            place-items: center;
-            height: 100vh;
-        }
-
-        .content {
-            text-align: center;
-        }
-
-    </style>
-    <script>
-        const nos = JSON.parse('{{ nos|safe }}');
-        let rejects = {{ rejects }};
-
-        function reject() {
-            fetch('/rejected', {
-                method: 'GET',
-            }).then(response => {
-                return response.text();
-            }).then(data => {
-                var s = parseInt(data);
-                var button = document.querySelector('.yesbutton');
-                button.style.fontSize = (40 + (7 * s)) + 'px';
-                rejects = s
-
-                var nomsgElement = document.querySelector('.nomsg');
-                if (nos.length > rejects) {
-                    nomsgElement.textContent = nos[rejects];
-                } else {
-                    nomsgElement.textContent = nos[Math.floor(Math.random() * nos.length)];
-                }
-            }).catch(error => {
-                console.error('Error:', error);
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', function() {
-            var rejectButton = document.querySelector('.nobutton');
-            rejectButton.addEventListener('click', reject);
-        });
-
-    </script>
-
-    <title>Don't kill me btw</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <title>Index Page</title>
 </head>
 <body>
-
-<div class="container">
-    <div class="content">
-       <h1 style="font-size:50;">
-            Will you be my valentine?
-        </h1>
-
-        <a href="/accepted">
-            <button
-                class="yesbutton"
-                style='color:white;
-                font-family: "Font";
-                border-radius: 15%;
-                background-color:green;
-                font-size:{{ 40 + rejects*7 }};'
-            >
-                Yes
-            </button>
-        </a>
-
-        <br><br>
-        <button class="nobutton" style='color:white;font-family: "Font";border-radius: 25%;background-color:red;font-size:25;'>No</button>
-
-        <h3 class="nomsg"></h3>
+    <div class="container">
+        <div class="content">
+            <h1>Welcome to the Index Page</h1>
+            <p>Please <a href="/login">login</a> or <a href="/register">register</a>.</p>
+        </div>
     </div>
-</div>
-<footer>
-    <p style="font-size:10;">- made by farhan</p>
-</footer>
 </body>
 </html>

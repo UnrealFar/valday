@@ -1,0 +1,44 @@
+/* index.css */
+
+@font-face {
+    font-family: 'Font';
+    src: url('static/font.otf') format('opentype');
+    font-display: swap;
+}
+
+body {
+    font-family: "Font", cursive;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #000000; /* Default text color */
+}
+
+.container {
+    display: grid;
+    place-items: center;
+    height: 100vh;
+}
+
+.content {
+    text-align: center;
+}
+
+.footer-text {
+    font-size: 10px;
+}
+
+.yesbutton, .nobutton {
+    color: #ffffff; /* Default button text color */
+    font-family: "Font";
+    border-radius: 15%;
+    font-size: 20px; /* Default button font size */
+    margin: 10px;
+}
+
+.yesbutton {
+    background-color: green; /* Default yes button color */
+}
+
+.nobutton {
+    background-color: red; /* Default no button color */
+}

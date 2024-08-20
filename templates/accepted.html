@@ -1,68 +1,78 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <title>{{ page_title | default("Don't kill me btw") }}</title>
     <style>
-        @font-face {
-            font-family: 'Font';
-            src: url('static/font.otf') format('opentype');
-            font-display: swap;
-        }
-
         body {
-            font-family: "Font", cursive;
+            background-color: {{ background_color | default('#ffffff') }};
+            color: {{ text_color | default('#000000') }};
+            background-image: url('{{ background_image | default('') }}');
         }
-
-        .container {
-            display: grid;
-            place-items: center;
-            height: 100vh;
+        
+        .yesbutton {
+            background-color: {{ yes_button_color | default('green') }};
         }
-
-        .content {
-            text-align: center;
-            font-size: 60;
+        
+        .nobutton {
+            background-color: {{ no_button_color | default('red') }};
         }
-
     </style>
-    <title>Don't kill me btw</title>
+    <script>
+        const nos = JSON.parse('{{ nos | safe }}');
+        let rejects = {{ rejects | default(0) }};
+
+        function reject() {
+            fetch('/rejected', {
+                method: 'GET',
+            }).then(response => response.text()).then(data => {
+                var s = parseInt(data);
+                var button = document.querySelector('.yesbutton');
+                button.style.fontSize = ({{ button_base_size | default(40) }} + ({{ button_size_increment | default(7) }} * s)) + 'px';
+                rejects = s;
+
+                var nomsgElement = document.querySelector('.nomsg');
+                if (nos.length > rejects) {
+                    nomsgElement.textContent = nos[rejects];
+                } else {
+                    nomsgElement.textContent = nos[Math.floor(Math.random() * nos.length)];
+                }
+            }).catch(error => {
+                console.error('Error:', error);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            var rejectButton = document.querySelector('.nobutton');
+            rejectButton.addEventListener('click', reject);
+        });
+    </script>
 </head>
 <body>
-<div class="container">
-    <div class="content">
-        <h1 style="font-size:80;">WOAHH</h1>
+    <div class="container">
+        <div class="content">
+            <h1 style="font-size:{{ title_font_size | default('50px') }};">
+                {{ custom_message | default('Will you be my valentine?') }}
+            </h1>
 
-        <br><br>
-        {% if rej %}
-            You rejected {{ rej }} times  btw :/<br>
+            <a href="/accepted">
+                <button class="yesbutton">
+                    {{ yes_button_text | default('Yes') }}
+                </button>
+            </a>
 
-        {% else %}
-            WAIT- WHA- IS THIS FR???????????????????<br>
-        {% endif %}
-        <br>
-
-
-        <p>Oh btw, I know you probably clicked that 'Yes' either by accident or just clicked for no reason, so...</p>
-        <p>Honest answer?</p>
-        <a href="/fr">
-            <button
-                class="yesbutton"
-                style='color:white;
-                font-family: "Font";
-                border-radius: 15%;
-                background-color:green;
-                font-size:50'
-            >
-                Yes
+            <br><br>
+            <button class="nobutton">
+                {{ no_button_text | default('No') }}
             </button>
-        </a>&nbsp;
-        <a href="/notfr"><button class="nobutton" style='color:white;font-family: "Font";border-radius: 25%;background-color:red;font-size:50;'>No</button></a>
-        <br><br>
 
-        <div class="tenor-gif-embed" data-postid="19354605" data-share-method="host" data-aspect-ratio="0.5625" data-width="100%"><a href="https://tenor.com/view/cat-cat-jumping-cat-excited-excited-dance-gif-19354605"></div>
-        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
-
+            <h3 class="nomsg"></h3>
+        </div>
     </div>
-</div>
+    <footer>
+        <p class="footer-text">- made by {{ creator_name | default('Your Name') }}</p>
+    </footer>
 </body>
 </html>

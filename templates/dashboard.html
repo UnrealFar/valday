@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <title>Dashboard</title>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <h1>Dashboard</h1>
+            Welcome to- "dontkillme".<br>
+            You can build custom valentines day pages for your loved ones- be it your crush or partner.<br>
+            You can make pages with pure text- maybe a letter or a poem for them to read<br>.
+            You can use HTML and CSS to make your pages cooler and interactive.<br>
+            PS: Custom page builder(use HTML without actually coding) is not yet ready but will be out soon.<br><br>
+            <h2><a href="/create_page">Create a new page</a></h2><br>
+            <h2>Your Pages</h2>
+            <ul>
+                {% if page != [] %}
+                    {% for page in pages %}
+                        <li><a href="{{ url_for('view_page', page_id=page.id) }}">{{ page.title }}</a></li>
+                    {% endfor %}
+                {% else %}
+                Create custom pages for them to appear hear :)
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
